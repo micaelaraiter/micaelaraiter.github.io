@@ -1,302 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Micaela — Product Owner and Technical Product professional focused on fintech, integrations and digital products.">
-  <meta name="theme-color" content="#f7f7f4">
-  <title>Micaela | Product Portfolio</title>
-  <style>
-    :root {
-      --bg: #F7F3EF;
-      --paper: #FFFCFA;
-      --ink: #292522;
-      --muted: #766D6B;
-      --line: #E8DDD9;
-      --accent: #641D35;
-      --accent-soft: #F2E6E9;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:hover { color: var(--accent); }
-    .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
-    header {
-      height: 78px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
-    .brand { font-size: 15px; font-weight: 700; letter-spacing: -.04em; }
-    nav { display: flex; gap: 28px; font-size: 12px; color: var(--muted); }
-    .hero { padding: 112px 0 100px; max-width: 850px; }
-    .eyebrow {
-      color: #641D35;
-      color: var(--accent); text-transform: uppercase; letter-spacing: .16em;
-      font-size: 10px; font-weight: 700;
-    }
-    h1 {
-      font-family: var(--serif); font-size: clamp(48px, 8vw, 86px);
-      font-weight: 400; line-height: 1.04; letter-spacing: -.055em;
-      margin: 24px 0;
-    }
-    .hero p { max-width: 620px; color: var(--muted); font-size: 17px; }
-    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 34px; font-size: 12px; }
-    .button {
-      box-shadow: 0 7px 18px rgba(100, 29, 53, .12);
-      background: var(--accent); color: white; padding: 13px 19px;
-      border-radius: 3px; font-weight: 600;
-    }
-    .button:hover { color: white; background: #4B1528; }
-    section { padding: 76px 0; border-top: 1px solid var(--line); }
-    .section-head { display: grid; grid-template-columns: 180px 1fr; gap: 40px; }
-    .section-label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .13em; padding-top: 8px; }
-    h2 { font-family: var(--serif); font-size: clamp(32px, 4vw, 46px); font-weight: 400; line-height: 1.15; letter-spacing: -.04em; margin: 0 0 22px; }
-    .intro { max-width: 650px; color: var(--muted); margin: 0; }
-    .experience-list, .project-list { margin-top: 42px; }
-    .item {
-      display: grid; grid-template-columns: 180px 1fr; gap: 40px;
-      padding: 25px 0; border-top: 1px solid var(--line);
-    }
-    .date { color: var(--muted); font-size: 12px; }
-    .item h3 { margin: 0 0 5px; font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
-    .meta { color: var(--accent); font-size: 12px; margin-bottom: 12px; }
-    .item p { color: var(--muted); margin: 0; font-size: 14px; max-width: 650px; }
-    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 38px; }
-    .project {
-      border-top: 3px solid #641D35;
-      background: var(--paper); border: 1px solid var(--line); padding: 28px;
-      min-height: 240px; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .project-number { color: var(--accent); font-size: 11px; letter-spacing: .12em; }
-    .project h3 { font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.2; margin: 24px 0 12px; }
-    .project p { color: var(--muted); font-size: 13px; margin: 0; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
-    .tag { background: var(--accent-soft); color: var(--accent); font-size: 10px; padding: 5px 9px; border-radius: 20px; }
-    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 30px; }
-    .skill { border: 1px solid var(--line); padding: 9px 13px; font-size: 12px; color: #515850; background: rgba(255,255,255,.45); }
-    .contact-box {
-      border-radius: 4px; background: #351521; color: white; padding: 48px; display: flex; align-items: end; justify-content: space-between; gap: 30px; }
-    .contact-box h2 { max-width: 520px; margin: 12px 0 0; }
-    .contact-box p { color: #c4d0c8; font-size: 13px; }
-    .contact-box a { border-bottom: 1px solid #a9b9ae; padding-bottom: 5px; font-size: 13px; white-space: nowrap; }
-    footer { padding: 25px 0 40px; color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; }
-    @media (max-width: 700px) {
-      .wrap { width: min(100% - 36px, 560px); }
-      header { height: 68px; }
-      nav { gap: 13px; font-size: 10px; }
-      .hero { padding: 82px 0 70px; }
-      .hero p { font-size: 15px; }
-      section { padding: 58px 0; }
-      .section-head, .item { grid-template-columns: 1fr; gap: 12px; }
-      .project-grid { grid-template-columns: 1fr; }
-      .contact-box {
-      border-radius: 4px; padding: 30px 24px; display: block; }
-      .contact-box a { display: inline-block; margin-top: 18px; }
-      footer { gap: 12px; flex-direction: column; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micaela Raiter · Product Owner</title>
+<meta name="description" content="Product Owner with a software engineering background. Fintech, onboarding and integrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f8f1e4;
+  --ink:#2b0f18;
+  --muted:#6b5a55;
+  --line:#dccfba;
+  --accent:#6d1028;
+  --accent-soft:#ecdcd0;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.1rem;line-height:1.65}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h2{font-size:1.9rem;margin-bottom:1.5rem;color:var(--accent)}
+p{margin:0 0 1rem;max-width:62ch}
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+
+/* Hero */
+header{padding:5rem 0 4rem}
+.name{font-family:var(--display);font-weight:500;color:var(--accent);margin:0 0 2rem;font-size:1.1rem}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:700;letter-spacing:-.02em;max-width:16ch}
+.sub{font-size:1.25rem;color:var(--muted);margin:1.5rem 0 2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{font-family:var(--display);font-weight:500;text-decoration:none;padding:.7rem 1.2rem;border-radius:6px;border:1.5px solid var(--accent);color:var(--accent);display:inline-block}
+.btn.primary{background:var(--accent);color:var(--paper)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* Path (the one memorable element) */
+.path{list-style:none;margin:3.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.path::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.path li{position:relative;padding-top:2rem;padding-right:1rem}
+.path li::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--paper);border:3px solid var(--accent)}
+.path li:last-child::before{background:var(--accent)}
+.path b{display:block;font-family:var(--display);font-size:1.05rem}
+.path span{color:var(--muted);font-size:.95rem}
+@media(max-width:620px){
+  .path{grid-template-columns:1fr;gap:1.5rem}
+  .path::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .path li{padding:0 0 0 2.2rem}
+}
+
+/* Experience */
+.role{display:grid;grid-template-columns:170px 1fr;gap:1rem 2rem;padding:0 0 2.5rem}
+.role .when{font-family:var(--display);color:var(--muted);font-size:.95rem;padding-top:.3rem}
+.role h3{font-size:1.3rem}
+.role .co{color:var(--muted);margin:.2rem 0 .8rem}
+.role ul{margin:0;padding-left:1.1rem}
+.role li{margin-bottom:.5rem;max-width:62ch}
+.stack{font-size:.95rem;color:var(--muted);margin-top:.8rem}
+@media(max-width:620px){.role{grid-template-columns:1fr;gap:.2rem}}
+
+/* Work */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.work h3{font-size:1.25rem;margin-bottom:.6rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.tags span{font-family:var(--display);font-size:.85rem;background:var(--accent-soft);color:var(--ink);padding:.15rem .6rem;border-radius:4px}
+@media(max-width:620px){.work{grid-template-columns:1fr}}
+
+/* Toolkit */
+.kit{display:grid;gap:1.5rem}
+.kit h3{font-size:1.05rem;margin-bottom:.5rem}
+.kit p{margin:0;color:var(--muted)}
+
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+
+<header>
   <div class="wrap">
-    <header>
-      <a class="brand" href="#">MICAELA<span style="color:var(--accent)">.</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <main>
-      <div class="hero">
-        <div class="eyebrow">Product · Technology · Fintech</div>
-        <h1>Building digital products with purpose.</h1>
-        <p>
-          I'm Micaela, a Product Owner with a background in Systems Engineering
-          and experience across fintech and digital product delivery. I connect
-          business needs, technology and user experience to turn complex
-          challenges into clear, actionable solutions.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="#projects">Explore my work</a>
-          <a href="https://www.linkedin.com/in/micaela-raiter/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        </div>
-      </div>
-
-      <section id="about">
-        <div class="section-head">
-          <div class="section-label">01 / About</div>
-          <div>
-            <h2>Business-minded. Tech-oriented. Product-focused.</h2>
-            <p class="intro">
-              I enjoy working at the intersection of business and technology:
-              understanding what users and clients need, translating those needs
-              into functional requirements, and collaborating with teams to
-              deliver useful products. My experience in fintech has shaped my
-              approach to integrations, onboarding, process improvement and
-              cross-functional collaboration.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience">
-        <div class="section-head">
-          <div class="section-label">02 / Experience</div>
-          <div>
-            <h2>Where I've made an impact.</h2>
-            <p class="intro">A path across product ownership, technical account management and fintech.</p>
-          </div>
-        </div>
-        <div class="experience-list">
-          <article class="item">
-            <div class="date">2026 — Present</div>
-            <div>
-              <h3>Senior Product Owner</h3>
-              <div class="meta">Winse · Fintech / Digital Products</div>
-              <p>
-                Leading product initiatives across client onboarding, integrations
-                and process automation. Translating business needs into functional
-                and technical requirements, aligning stakeholders and delivery
-                teams, and prioritizing work to improve the client experience.
-              </p>
-            </div>
-          </article>
-          <article class="item">
-            <div class="date">Previous experience</div>
-            <div>
-              <h3>Technical Account Manager</h3>
-              <div class="meta">Pomelo · Fintech</div>
-              <p>
-                Worked with clients and technical teams in the fintech ecosystem,
-                connecting business requirements with technical implementation
-                and supporting the delivery of integrated solutions.
-              </p>
-            </div>
-          </article>
-          <article class="item">
-            <div class="date">Education</div>
-            <div>
-              <h3>Systems Engineer in Information Systems</h3>
-              <div class="meta">Universidad Tecnológica Nacional (UTN FRBA)</div>
-              <p>
-                <strong>Master's in Digital Business</strong> — Universidad
-                de San Andrés (UDESA). Planned for 2027.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="projects">
-        <div class="section-head">
-          <div class="section-label">03 / Selected work</div>
-          <div>
-            <h2>Turning challenges into product opportunities.</h2>
-            <p class="intro">
-              A selection of product themes and case studies. Detailed stories
-              can be added with context, approach, decisions and outcomes.
-            </p>
-          </div>
-        </div>
-        <div class="project-grid">
-          <article class="project">
-            <div>
-              <div class="project-number">CASE STUDY 01</div>
-              <h3>Streamlining client onboarding</h3>
-              <p>
-                Exploring how to simplify onboarding journeys by connecting
-                business requirements, operational workflows, integrations
-                and user experience.
-              </p>
-            </div>
-            <div class="tag-row"><span class="tag">Product discovery</span><span class="tag">Onboarding</span><span class="tag">Fintech</span></div>
-          </article>
-          <article class="project">
-            <div>
-              <div class="project-number">CASE STUDY 02</div>
-              <h3>Integrations & process automation</h3>
-              <p>
-                Coordinating API integrations and cross-functional delivery
-                to reduce manual work, clarify dependencies and improve
-                end-to-end processes.
-              </p>
-            </div>
-            <div class="tag-row"><span class="tag">API integrations</span><span class="tag">Automation</span><span class="tag">Delivery</span></div>
-          </article>
-          <article class="project">
-            <div>
-              <div class="project-number">EDUCATION & CONTINUOUS LEARNING</div>
-              <h3>Engineering mindset. Business perspective.</h3>
-              <p>
-                I hold a degree in Systems Engineering in Information Systems
-                from Universidad Tecnológica Nacional (UTN FRBA). Separately,
-                I plan to start a Master's in Digital Business at Universidad
-                de San Andrés (UDESA) in 2027.
-              </p>
-            </div>
-            <div class="tag-row"><span class="tag">Systems Engineering</span><span class="tag">Digital Business</span><span class="tag">2027</span></div>
-          </article>
-          <article class="project">
-            <div>
-              <div class="project-number">PRODUCT WORK</div>
-              <h3>Improving digital product experiences</h3>
-              <p>
-                Translating client feedback and operational pain points into
-                product improvements, clearer requirements and prioritized
-                delivery plans.
-              </p>
-            </div>
-            <div class="tag-row"><span class="tag">UX</span><span class="tag">Roadmapping</span><span class="tag">Stakeholders</span></div>
-          </article>
-        </div>
-      </section>
-
-      <section id="skills">
-        <div class="section-head">
-          <div class="section-label">04 / Toolkit</div>
-          <div>
-            <h2>How I work.</h2>
-            <p class="intro">A combination of product thinking, technical understanding and collaborative delivery.</p>
-            <div class="skills">
-              <span class="skill">Product Strategy</span><span class="skill">Product Discovery</span>
-              <span class="skill">Roadmapping</span><span class="skill">Backlog Management</span>
-              <span class="skill">Agile Delivery</span><span class="skill">API Integrations</span>
-              <span class="skill">Requirements Analysis</span><span class="skill">Fintech</span>
-              <span class="skill">KYC</span><span class="skill">Data Analysis</span>
-              <span class="skill">Jira</span><span class="skill">SQL</span>
-              <span class="skill">UX Collaboration</span><span class="skill">Stakeholder Management</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="contact-box">
-          <div>
-            <div class="eyebrow" style="color:#E9C8CF">05 / Contact</div>
-            <h2>Have a product challenge in mind?</h2>
-            <p>I'd love to connect and exchange ideas.</p>
-          </div>
-          <a href="https://www.linkedin.com/in/micaela-raiter/" target="_blank" rel="noreferrer">Let's connect on LinkedIn ↗</a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <span>© 2026 Micaela</span>
-      <span>Designed & built with care.</span>
-    </footer>
+    <p class="name">Micaela Raiter</p>
+    <h1>Product Owner with a software engineering background.</h1>
+    <p class="sub">Fintech, onboarding and integrations.</p>
+    <div class="actions">
+      <a class="btn primary" href="#work">Explore my work</a>
+      <a class="btn" href="https://www.linkedin.com/in/micaela-raiter/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <ol class="path" aria-label="Career path">
+      <li><b>Software Engineer</b><span>Pomelo, 2022</span></li>
+      <li><b>Technical Account Manager</b><span>Pomelo, 2025</span></li>
+      <li><b>Senior Product Owner</b><span>Winse, 2026</span></li>
+    </ol>
   </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>I started my career writing code, moved into client-facing technical work, and now lead product. That path means I can talk to engineers about architecture, to clients about their goals, and to the business about trade-offs, and connect all three.</p>
+    <p>Over four years in fintech, I've built internal tools, led client onboardings and integrations, and defined processes that reduce manual work. I'm most useful where business needs, technology and user experience meet, and where someone has to turn a complex problem into a clear plan.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+
+    <div class="role">
+      <div class="when">May 2026 – Present<br>Remote</div>
+      <div>
+        <h3>Senior Product Owner</h3>
+        <p class="co">Winse</p>
+        <ul>
+          <li>Lead end-to-end client onboardings, coordinating customers and internal teams to deliver successful implementations.</li>
+          <li>Translate business needs into functional and technical requirements, and prioritize functional and operational backlogs around the highest-impact initiatives.</li>
+          <li>Act as the link between technical, commercial, operational and client-facing teams, aligning business goals with scalable solutions.</li>
+          <li>Monitor integrations, incidents and service levels, and drive automation and documentation to improve operational efficiency.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when">Aug 2025 – Jun 2026<br>Hybrid</div>
+      <div>
+        <h3>Technical Account Manager</h3>
+        <p class="co">Pomelo</p>
+        <ul>
+          <li>Main point of contact for clients across multiple business verticals, bridging Engineering, Product and Support.</li>
+          <li>Led onboarding and day-to-day technical operations, monitoring client health to catch risks early.</li>
+          <li>Designed scalable support processes and introduced automation and AI to reduce repetitive manual work for the support team.</li>
+        </ul>
+        <p class="stack">Stack: Postman, New Relic, SQL, project management tools.</p>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when">May 2022 – Aug 2025</div>
+      <div>
+        <h3>Software Engineer</h3>
+        <p class="co">Pomelo</p>
+        <ul>
+          <li>Defined and documented internal product features through RFCs to improve operational processes.</li>
+          <li>Led the development of a product dashboard that gave business and operations teams direct visibility into key product data.</li>
+          <li>Built automated internal tools that replaced recurring manual tasks and freed up team time.</li>
+        </ul>
+        <p class="stack">Stack: React, Next.js, Node.js, TypeScript, Tailwind, Prisma, PostgreSQL.</p>
+      </div>
+    </div>
+
+    <div class="role" style="padding-bottom:0">
+      <div class="when">Education</div>
+      <div>
+        <h3>Systems Engineer in Information Systems</h3>
+        <p class="co">Universidad Tecnológica Nacional (UTN FRBA)</p>
+        <p style="margin:0">Next: Master's in Digital Business, Universidad de San Andrés (UDESA), starting 2027.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p>A selection of product themes and case studies. Detailed stories can be added with context, approach, decisions and outcomes.</p>
+    <div class="work">
+      <article>
+        <h3>Streamlining client onboarding</h3>
+        <p>How to simplify onboarding journeys by connecting business requirements, operational workflows, integrations and user experience.</p>
+        <div class="tags"><span>Discovery</span><span>Onboarding</span><span>Fintech</span></div>
+      </article>
+      <article>
+        <h3>Integrations and process automation</h3>
+        <p>Internal tools and a product dashboard built to cut manual work, clarify dependencies and improve end-to-end processes.</p>
+        <div class="tags"><span>APIs</span><span>Automation</span><span>Delivery</span></div>
+      </article>
+      <article>
+        <h3>Improving digital product experiences</h3>
+        <p>Translating client feedback and operational pain points into product improvements, clearer requirements and prioritized delivery plans.</p>
+        <div class="tags"><span>UX</span><span>Roadmapping</span><span>Stakeholders</span></div>
+      </article>
+      <article>
+        <h3>Engineering mindset. Business perspective.</h3>
+        <p>Systems Engineering in Information Systems at UTN FRBA, and a Master's in Digital Business at UDESA planned for 2027.</p>
+        <div class="tags"><span>Systems Engineering</span><span>Digital Business</span><span>2027</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="wrap">
+    <h2>Toolkit</h2>
+    <div class="kit">
+      <div><h3>Product</h3><p>Product strategy, discovery, roadmapping, backlog management, requirements analysis, agile delivery</p></div>
+      <div><h3>Technical</h3><p>API integrations, TypeScript, React and Next.js, Node.js, PostgreSQL and SQL, Postman, New Relic</p></div>
+      <div><h3>Collaboration</h3><p>Stakeholder management, client onboarding, UX collaboration, KYC, data analysis, Jira</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Have a product challenge in mind?</h2>
+    <p>I'd love to connect and exchange ideas.</p>
+    <a class="btn primary" href="https://www.linkedin.com/in/micaela-raiter/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Micaela Raiter. Designed and built with care.</div>
+</footer>
+
 </body>
 </html>
